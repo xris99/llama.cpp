@@ -8,6 +8,8 @@ deprecated = "warn"
 [src]
 exclude = [
     "./tools/mtmd/legacy-models/**",
+    # gfx906 fork-developer benchmark/profiling helper, depends on rocprofv3 + matplotlib stubs
+    "./discover_kernels.py",
 ]
 
 [[overrides]]
