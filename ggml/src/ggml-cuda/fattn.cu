@@ -544,6 +544,7 @@ static best_fattn_kernel ggml_cuda_get_best_fattn_kernel(const int device, const
                                             (K->ne[0] != 40) &&
                                             (K->ne[0] != 80) &&
                                             (K->ne[0] != 112) &&
+                                            (K->ne[0] != 256) && // gfx906 dkq256 instance crashes at n_kv > ~1024 (Qwen3 27B)
                                             (K->ne[0] != 576);
 
         if (q8_head_size_supported) {
