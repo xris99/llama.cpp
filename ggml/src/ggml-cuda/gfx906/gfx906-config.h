@@ -21,6 +21,10 @@
 // ============================================
 // ROPE Optimization
 // ============================================
-#define GFX906_ROPE_ENABLED 1
+// Disabled during upstream forward-port: upstream rope_multi_cuda gained
+// explicit src strides (ne00/ne01/ne02/s01/s02/s03 + dst s1/s2/s3) that the
+// gfx906 kernel in attention/rope.cuh has not been adapted to. Re-enable once
+// the kernel signature is updated and validated on MI50.
+#define GFX906_ROPE_ENABLED 0
 
 #endif // GGML_HIP_GFX906
